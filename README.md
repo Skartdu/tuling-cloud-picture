@@ -73,8 +73,7 @@ cd tuling-cloud-picture
 - 部署dist目录至Nginx/静态服务器。
 
 #### 4. 初始化数据
-- 执行MySQL初始化脚本：`sql/create_table.sql`（创建库表、初始管理员账号）；
-- 初始账号：`admin/admin123`。
+- 执行MySQL初始化脚本：`sql/create_table.sql`（创建库表）；
 
 ### 本地开发
 #### 后端启动
