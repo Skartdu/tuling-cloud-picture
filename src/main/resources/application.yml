@@ -1,0 +1,92 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        max-age: 604800
+spring:
+  session:
+    store-type: redis
+    timeout: 604800
+  # Redis 配置
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    timeout: 5000
+  application:
+    name: yu-picture-backend
+  servlet:
+    multipart:
+      max-file-size: 10MB
+  # 空间图片分表
+  shardingsphere:
+    datasource:
+      names: yu_picture
+      yu_picture:
+        type: com.zaxxer.hikari.HikariDataSource
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql://localhost:3306/yu_picture
+        username:
+        password:
+    rules:
+      sharding:
+        tables:
+          picture:
+            actual-data-nodes: yu_picture.picture  # 动态分表
+            table-strategy:
+              standard:
+                sharding-column: spaceId
+                sharding-algorithm-name: picture_sharding_algorithm  # 使用自定义分片算法
+        sharding-algorithms:
+          picture_sharding_algorithm:
+            type: CLASS_BASED
+            props:
+              strategy: standard
+              algorithmClassName: com.ysc.yupicturebackend.manager.sharding.PictureShardingAlgorithm
+    props:
+      sql-show: true
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/yu_picture
+    username: root
+    password:
+
+mybatis-plus:
+  configuration:
+    # MyBatis 配置
+    map-underscore-to-camel-case: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    # 全局配置
+    db-config:
+      logic-delete-field: isDelete
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+    enable-sql-runner: true
+
+knife4j:
+  enable: true
+  openapi:
+    title: 接口文档
+    version: v4.0
+    group:
+      default:
+        group-name:
+        api-rule: package
+        api-rule-resources:
+          - com.ysc.yupicturebackend.controller
+
+# 对象存储配置（需要从腾讯云获取）
+cos:
+  client:
+    host:
+    secretId:
+    secretKey:
+    region:
+    bucket:
+# 阿里云AI
+aliYunAi:
+  apiKey:
