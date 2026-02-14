@@ -55,15 +55,15 @@
 ### 部署步骤
 #### 1. 克隆项目
 ```bash
-git clone https://github.com/你的用户名/tuling-cloud-image.git
-cd tuling-cloud-image
+git clone https://github.com/你的用户名/tuling-cloud-picture.git
+cd tuling-cloud-picture
 ```
 
 #### 2. 后端部署
 - 进入后端目录：`cd backend`
 - 修改配置文件：`src/main/resources/application.yml`（配置MySQL、Redis、COS、阿里云API等）；
 - 编译打包：`mvn clean package -DskipTests`；
-- 启动服务：`java -jar target/tuling-cloud-image-1.0.0.jar`。
+- 启动服务：`java -jar target/tuling-cloud-picture-1.0.0.jar`。
 
 #### 3. 前端部署
 - 进入前端目录：`cd frontend`
